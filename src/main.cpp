@@ -15,6 +15,7 @@
 #include "coordinator/control_interlock.hpp"
 #include "radio_control/radio_controller.hpp"
 #include "physical_io/AdcManager.hpp"
+#include "physical_io/MotorRpmAngleMonitor.hpp"
 #include  "millisDelay.h"
 
 using namespace cotsbotics::mower_controller;
@@ -22,7 +23,11 @@ using namespace cotsbotics::coordinator;
 cotsbotics::SbusReceiver sbus_receiver;
 Adafruit_MCP4728 mcp;
 Adafruit_ADS1115  ads;
+Adafruit_ADS1115  ads_left_motor;
+Adafruit_ADS1115  ads_right_motor;
 AdcManager adc_manager(ads);
+MotorRpmAngleMonitor left_motor_manager(ads_left_motor, 0, 1, 2);
+MotorRpmAngleMonitor right_motor_manager(ads_right_motor, 0, 1, 2);
 
 BoardDigitalInput in_left_motor_zero_switch(MowerControlPinAssignments::Inputs::LEFT_MOTOR_ZERO_SWITCH);
 AdcAnalogInput in_left_motor_throttle(MowerControlPinAssignments::Inputs::LEFT_MOTOR_THROTTLE, adc_manager);
@@ -122,12 +127,33 @@ void setup() {
   }
   ads.setGain(GAIN_TWOTHIRDS);
   ads.setDataRate(RATE_ADS1015_3300SPS);
+  
   retrys = 10;
   while (retrys-- > 0) {
     if (ads.begin()) {
       break;
     }
     Serial.println("ADS not found, retrying...");
+    delay(100);
+  } 
+  ads_left_motor.setGain(GAIN_TWOTHIRDS);
+  ads_left_motor.setDataRate(RATE_ADS1015_3300SPS);
+  retrys = 10;
+  while (retrys-- > 0) {
+    if (ads_left_motor.begin()) {
+      break;
+    }
+    Serial.println("Left Motor ADS not found, retrying...");
+    delay(100);
+  } 
+  ads_right_motor.setGain(GAIN_TWOTHIRDS);
+  ads_right_motor.setDataRate(RATE_ADS1015_3300SPS);
+  retrys = 10;
+  while (retrys-- > 0) {
+    if (ads_right_motor.begin()) {
+      break;
+    }
+    Serial.println("Right Motor ADS not found, retrying...");
     delay(100);
   } 
   if (retrys <= 0) {
