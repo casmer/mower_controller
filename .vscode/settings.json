@@ -1,9 +1,6 @@
 {
-    "cSpell.words": [
-        "cotsbotics"
-    ],
-    "files.associations": {
-        "new": "cpp"
-    },
-    "ROS2.distro": "foxy"
+    "files.exclude": {
+        "mower_controller_firmware": true,
+        "serial_inspector": true,
+    }
 }
