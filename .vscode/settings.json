@@ -4,5 +4,6 @@
     ],
     "files.associations": {
         "new": "cpp"
-    }
+    },
+    "ROS2.distro": "foxy"
 }
