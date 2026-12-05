@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "physical_io/IAnalogInputPort.hpp"
-#include "physical_io/AdcManager.hpp"
+#include "physical_io/i_analog_input_port.hpp"
+#include "physical_io/adc_manager.hpp"
 
 namespace cotsbotics::mower_controller
 {

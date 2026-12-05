@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "physical_io/IAnalogInputPort.hpp"
+#include "physical_io/i_analog_input_port.hpp"
 
 #include <gmock/gmock.h>
 

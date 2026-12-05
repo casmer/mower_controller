@@ -7,7 +7,7 @@
 #include <Adafruit_MCP4728.h>
 
 #include "mower_controller/pin_definitions.hpp"
-#include "physical_io/IAnalogOutputPort.hpp"
+#include "physical_io/i_analog_output_port.hpp"
 
 namespace cotsbotics::mower_controller
 {

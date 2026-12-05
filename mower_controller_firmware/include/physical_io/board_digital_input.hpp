@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "physical_io/IDigitalInputPort.hpp"
+#include "physical_io/i_digital_input_port.hpp"
 
 namespace cotsbotics::mower_controller
 {

@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "physical_io/IDigitalInputPort.hpp"
-#include "physical_io/IAnalogInputPort.hpp"
+#include "physical_io/i_digital_input_port.hpp"
+#include "physical_io/i_analog_input_port.hpp"
 #include "mower_controller/mower_control_pin_assignments.hpp"
 #include "mower_controller/mower_control_state.hpp"
 

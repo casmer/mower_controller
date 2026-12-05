@@ -2,7 +2,7 @@
 // Author: Casey Gregoire <caseyg@lalosoft.com>
 
 #include <Arduino.h> // or appropriate header for your platform
-#include "physical_io/DacAnalogOutput.hpp"
+#include "physical_io/dac_analog_output.hpp"
 
 
 namespace cotsbotics::mower_controller

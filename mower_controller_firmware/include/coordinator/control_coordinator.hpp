@@ -6,9 +6,9 @@
 #include "radio_control/radio_controller.hpp"
 #include "mower_controller/mower_control_output.hpp"
 #include "mower_controller/mower_manual_control_input.hpp"
-#include "physical_io/IDigitalInputPort.hpp"
+#include "physical_io/i_digital_input_port.hpp"
 #include "coordinator/control_mode.hpp"
-#include "physical_io/AdcManager.hpp"
+#include "physical_io/adc_manager.hpp"
 #include "coordinator/control_interlock.hpp"
 
 namespace cotsbotics::coordinator

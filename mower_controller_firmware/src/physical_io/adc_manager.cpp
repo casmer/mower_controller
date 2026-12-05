@@ -2,7 +2,7 @@
 // Author: Casey Gregoire <caseyg@lalosoft.com>
 
 #include <Arduino.h> // or appropriate header for your platform
-#include "physical_io/AdcManager.hpp"
+#include "physical_io/adc_manager.hpp"
 #include "millisDelay.h"
 
 namespace cotsbotics::mower_controller

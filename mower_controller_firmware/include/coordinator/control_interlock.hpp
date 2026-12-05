@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "physical_io/IDigitalInputPort.hpp"
-#include "physical_io/IDigitalOutputPort.hpp"
+#include "physical_io/i_digital_input_port.hpp"
+#include "physical_io/i_digital_output_port.hpp"
 #include "coordinator/enum/interlock_state.hpp"
 
 namespace cotsbotics

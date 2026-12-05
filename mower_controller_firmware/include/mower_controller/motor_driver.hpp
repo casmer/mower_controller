@@ -4,8 +4,8 @@
 #ifndef MOTOR_DRIVER_HPP
 #define MOTOR_DRIVER_HPP
 
-#include "physical_io/IAnalogOutputPort.hpp"
-#include "physical_io/IDigitalOutputPort.hpp"
+#include "physical_io/i_analog_output_port.hpp"
+#include "physical_io/i_digital_output_port.hpp"
 
 namespace cotsbotics::mower_controller
 {

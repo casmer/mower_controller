@@ -6,8 +6,8 @@
 
 #include <coordinator/control_interlock.hpp>
 
-#include <mock/MockDigitalOutputPort.hpp>
-#include <mock/MockDigitalInputPort.hpp>
+#include <mock/mock_digital_output_port.hpp>
+#include <mock/mock_digital_input_port.hpp>
 #include "mower_controller/mower_manual_control_input.hpp"
 
 std::string interlockStateToString(cotsbotics::coordinator::InterlockState state)

@@ -2,7 +2,7 @@
 // Author: Casey Gregoire <caseyg@lalosoft.com>
 
 #include <Arduino.h> // or appropriate header for your platform
-#include "physical_io/BoardDigitalInput.hpp"
+#include "physical_io/board_digital_input.hpp"
 
 
 namespace cotsbotics::mower_controller

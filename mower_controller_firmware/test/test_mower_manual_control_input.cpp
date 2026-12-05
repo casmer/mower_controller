@@ -2,8 +2,8 @@
 // Author: Casey Gregoire <caseyg@lalosoft.com>
 
 #include <gmock/gmock.h>
-#include <mock/MockAnalogInputPort.hpp>
-#include <mock/MockDigitalInputPort.hpp>
+#include <mock/mock_analog_input_port.hpp>
+#include <mock/mock_digital_input_port.hpp>
 #include "mower_controller/mower_manual_control_input.hpp"
 
 using namespace cotsbotics::mower_controller;
