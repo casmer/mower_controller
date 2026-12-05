@@ -18,6 +18,22 @@ import os
 FILE_PATH = os.path.abspath(__file__)
 ICON_PATH = os.path.join(os.path.dirname(__file__), "icon.png")
 
+FAULT_NAMES = {
+    1: "Interlock mismatch",
+    2: "SBUS receiver error",
+    3: "Radio loss of signal",
+}
+
+def parse_fault_line(line):
+    if not line.startswith(b'fault:') or not line.endswith(b':flt\r'):
+        raise ValueError("Invalid fault frame")
+
+    fields = line[6:-5].split(b'\t')
+    if len(fields) != 4:
+        raise ValueError("Invalid fault frame field count")
+
+    return tuple(int(field) for field in fields)
+
 class ChannelInfo:
     def __init__(self, number, name):
         self.number = number
@@ -370,6 +386,52 @@ class GUI:
         self.interlock_value_label.grid(column=4, row=current_row, columnspan=2, sticky=(N,E,W,S))
         
         current_row += 1
+
+        self.faults_label = tk.Label(self.topFrame, text="System Faults")
+        self.faults_label.grid(column=0, row=current_row, columnspan=8, sticky=(N,E,W,S))
+        current_row += 1
+
+        fault_headers = ("Fault", "Status", "Maturity", "Occurrences")
+        for column, header in enumerate(fault_headers):
+            tk.Label(
+                self.topFrame,
+                text=header,
+                font=("Sans", "9", "bold"),
+            ).grid(column=column * 2, row=current_row, columnspan=2, sticky=(N,E,W,S))
+        current_row += 1
+
+        self.fault_status_widgets = {}
+        for code, name in FAULT_NAMES.items():
+            status_text = tk.StringVar(value="Inactive")
+            maturity_text = tk.StringVar(value="0")
+            occurrence_text = tk.StringVar(value="0")
+
+            tk.Label(self.topFrame, text=name).grid(
+                column=0, row=current_row, columnspan=2, sticky=(N,E,W,S)
+            )
+            status_label = tk.Label(
+                self.topFrame,
+                textvariable=status_text,
+                relief="ridge",
+            )
+            status_label.grid(
+                column=2, row=current_row, columnspan=2, sticky=(N,E,W,S)
+            )
+            tk.Label(self.topFrame, textvariable=maturity_text).grid(
+                column=4, row=current_row, columnspan=2, sticky=(N,E,W,S)
+            )
+            tk.Label(self.topFrame, textvariable=occurrence_text).grid(
+                column=6, row=current_row, columnspan=2, sticky=(N,E,W,S)
+            )
+
+            self.fault_status_widgets[code] = {
+                "status_text": status_text,
+                "status_label": status_label,
+                "maturity_text": maturity_text,
+                "occurrence_text": occurrence_text,
+                "active": False,
+            }
+            current_row += 1
         
         self.textBox.configure( padx=padding, pady=padding)
         self.textBox.grid(column=0, row=current_row, columnspan=8, sticky=(N,E,W,S))
@@ -557,6 +619,47 @@ class GUI:
         mode_input_values = line[5:-6].strip().split(b'\t')
         self.mode_text.set(mode_input_values[0].decode("ascii", errors='ignore'))
         self.interlock_text.set(mode_input_values[1].decode("ascii", errors='ignore'))
+
+    def process_incoming_fault_line(self, line):
+        try:
+            code, active, maturity, occurrences = parse_fault_line(line)
+            fault_widgets = self.fault_status_widgets.get(code)
+            if fault_widgets is None:
+                self.textBox.insert(
+                    tk.INSERT,
+                    "Unknown fault code {} in line: {}\n".format(
+                        code,
+                        line.decode("ascii", errors="ignore"),
+                    ),
+                )
+                return
+
+            was_active = fault_widgets["active"]
+            is_active = bool(active)
+            fault_widgets["active"] = is_active
+            fault_widgets["status_text"].set("ACTIVE" if is_active else "Inactive")
+            fault_widgets["maturity_text"].set(str(maturity))
+            fault_widgets["occurrence_text"].set(str(occurrences))
+            fault_widgets["status_label"].configure(
+                bg="#e53935" if is_active else "#e4e1e1",
+                fg="#ffffff" if is_active else "#000000",
+            )
+
+            if is_active and not was_active:
+                self.blink(
+                    fault_widgets["status_label"],
+                    original_color="#e53935",
+                    blink_color="#ffb300",
+                    duration=200,
+                    times=4,
+                )
+        except (ValueError, IndexError):
+            self.textBox.insert(
+                tk.INSERT,
+                "Invalid fault frame: {}\n".format(
+                    line.decode("ascii", errors="ignore")
+                ),
+            )
         
     def process_incoming_io_output_line(self, line):
         io_output_values = line[7:-8].strip().split(b'\t')
@@ -602,6 +705,11 @@ class GUI:
                     elif line.startswith(b'mode:'):
                         if line.endswith(b':mode\r'):
                             self.process_incoming_mode_line(line)
+                        else:
+                            self.sbus_partial_line = line
+                    elif line.startswith(b'fault:'):
+                        if line.endswith(b':flt\r'):
+                            self.process_incoming_fault_line(line)
                         else:
                             self.sbus_partial_line = line
                     elif line.startswith(b'output:'):

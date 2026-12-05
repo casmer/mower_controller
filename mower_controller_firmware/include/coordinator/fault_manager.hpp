@@ -2,10 +2,8 @@
 // Author: Casey Gregoire <caseyg@lalosoft.com>
 
 #pragma once
-#define ETL_NO_STL
 
 #include <stdint.h>
-#include <etl/array.h>
 
 namespace cotsbotics::coordinator
 {
@@ -76,9 +74,17 @@ namespace cotsbotics::coordinator
         /// @return true if any fault is active, false if system is healthy
         bool has_active_faults() const;
 
-        /// @brief Get all fault states
-        /// @return Reference to the fault state array
-        const etl::array<FaultState, static_cast<uint8_t>(FaultCode::MAX_FAULT_CODE)>& get_all_faults() const;
+        /// @brief Get the state of a specific fault.
+        /// @param fault_code The fault to query.
+        /// @return The state, or the NO_FAULT state for an invalid code.
+        const FaultState& get_fault_state(FaultCode fault_code) const;
+
+        /// @brief Get the number of defined fault entries.
+        /// @return Number of entries, including NO_FAULT.
+        static constexpr uint8_t fault_count()
+        {
+            return static_cast<uint8_t>(FaultCode::MAX_FAULT_CODE);
+        }
 
         /// @brief Reset all fault history
         void reset_all_faults();
@@ -90,7 +96,7 @@ namespace cotsbotics::coordinator
 
     private:
         /// @brief Array storing the state of all faults
-        etl::array<FaultState, static_cast<uint8_t>(FaultCode::MAX_FAULT_CODE)> _faults;
+        FaultState _faults[static_cast<uint8_t>(FaultCode::MAX_FAULT_CODE)]{};
 
         /// @brief Convert FaultCode to array index
         /// @param fault_code The fault code to convert

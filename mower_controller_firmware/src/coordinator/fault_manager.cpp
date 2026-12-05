@@ -33,38 +33,26 @@ namespace cotsbotics::coordinator
         }
 
         uint8_t index = fault_code_to_index(fault_code);
-        if (index >= _faults.size())
+        if (index >= fault_count())
         {
             return;
         }
 
         FaultState& fault = _faults[index];
         FaultConfig const& config = FaultConfiguration::get_fault_config(fault_code);
-        // If this fault wasn't previously active, it's a new occurrence
-        if (!fault.is_active)
+        if (fault.is_active)
         {
-            fault.maturity_count++;
-            if (fault.maturity_count >= config.maturity_count)
-            {
-                fault.total_occurrence_count++;
-                fault.recovery_count = config.recovery_count;
-                fault.maturity_count = 0; // Reset maturity count after becoming active
-                fault.is_active = true;
-            }
-        }
-        else
-        {
-            if (fault.recovery_count > 0)
-            {
-                fault.recovery_count--;
-            }
-            else
-            {
-                fault.is_active = false;
-            }
+            return;
         }
 
-        fault.is_active = true;
+        fault.maturity_count++;
+        if (fault.maturity_count >= config.maturity_count)
+        {
+            fault.total_occurrence_count++;
+            fault.recovery_count = config.recovery_count;
+            fault.maturity_count = 0;
+            fault.is_active = true;
+        }
     }
 
     void FaultManager::clear_fault(FaultCode fault_code)
@@ -75,7 +63,7 @@ namespace cotsbotics::coordinator
         }
 
         uint8_t index = fault_code_to_index(fault_code);
-        if (index >= _faults.size())
+        if (index >= fault_count())
         {
             return;
         }
@@ -94,7 +82,7 @@ namespace cotsbotics::coordinator
         }
 
         uint8_t index = fault_code_to_index(fault_code);
-        if (index >= _faults.size())
+        if (index >= fault_count())
         {
             return false;
         }
@@ -110,7 +98,7 @@ namespace cotsbotics::coordinator
         }
 
         uint8_t index = fault_code_to_index(fault_code);
-        if (index >= _faults.size())
+        if (index >= fault_count())
         {
             return 0;
         }
@@ -126,7 +114,7 @@ namespace cotsbotics::coordinator
         }
 
         uint8_t index = fault_code_to_index(fault_code);
-        if (index >= _faults.size())
+        if (index >= fault_count())
         {
             return 0;
         }
@@ -142,7 +130,7 @@ namespace cotsbotics::coordinator
         }
 
         uint8_t index = fault_code_to_index(fault_code);
-        if (index >= _faults.size())
+        if (index >= fault_count())
         {
             return 0;
         }
@@ -152,9 +140,9 @@ namespace cotsbotics::coordinator
 
     bool FaultManager::has_active_faults() const
     {
-        for (const auto& fault : _faults)
+        for (uint8_t index = 0; index < fault_count(); index++)
         {
-            if (fault.is_active)
+            if (_faults[index].is_active)
             {
                 return true;
             }
@@ -162,20 +150,21 @@ namespace cotsbotics::coordinator
         return false;
     }
 
-    const etl::array<FaultState, static_cast<uint8_t>(FaultCode::MAX_FAULT_CODE)>& 
-    FaultManager::get_all_faults() const
+    const FaultState& FaultManager::get_fault_state(FaultCode fault_code) const
     {
-        return _faults;
+        const uint8_t index = fault_code_to_index(fault_code);
+        if (index >= fault_count())
+        {
+            return _faults[static_cast<uint8_t>(FaultCode::NO_FAULT)];
+        }
+        return _faults[index];
     }
 
     void FaultManager::reset_all_faults()
     {
-        for (auto& fault : _faults)
+        for (uint8_t index = 0; index < fault_count(); index++)
         {
-            fault.is_active = false;
-            fault.maturity_count = 0;
-            fault.recovery_count = 0;
-            fault.total_occurrence_count = 0;
+            _faults[index] = FaultState{};
         }
     }
 

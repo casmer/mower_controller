@@ -54,6 +54,8 @@ cotsbotics::coordinator::ControlInterlock control_interlock(
     in_remote_control_interlock_a,
     in_remote_control_interlock_b);
 
+FaultManager fault_manager;
+
 cotsbotics::mower_controller:: MowerManualControlInputManager manual_control_input_manager(
 in_left_motor_zero_switch,
 in_left_motor_throttle,
@@ -90,7 +92,8 @@ cotsbotics::coordinator::ControlCoordinator control_coordinator(
     radio_controller,
     manual_control_input_manager,
     control_output_manager,
-    control_interlock
+    control_interlock,
+    fault_manager
 );
 
 static constexpr unsigned long PRINT_DELAY_MS = 100;
@@ -144,6 +147,7 @@ void setup() {
  last_output_state.right_motor.zero_switch_position = -1;
   control_output_manager.setup();
   manual_control_input_manager.setup();
+  fault_manager.setup();
   adc_manager.setup();
   control_interlock.setup();
   printDelay.start(PRINT_DELAY_MS);
@@ -254,6 +258,25 @@ void printState(MowerControlState const &state, bool is_input)
 
 }
 
+void printFaultState(FaultManager const &manager)
+{
+    for (uint8_t fault_code = static_cast<uint8_t>(FaultCode::NO_FAULT) + 1;
+        fault_code < FaultManager::fault_count();
+        fault_code++)
+    {
+        const FaultCode code = static_cast<FaultCode>(fault_code);
+        Serial.print("fault:");
+        Serial.print(fault_code);
+        Serial.print("\t");
+        Serial.print(manager.is_fault_active(code) ? 1 : 0);
+        Serial.print("\t");
+        Serial.print(manager.get_fault_maturity_count(code));
+        Serial.print("\t");
+        Serial.print(manager.get_fault_occurrence_count(code));
+        Serial.println(":flt");
+    }
+}
+
 
 void loop () 
 {
@@ -269,6 +292,7 @@ void loop ()
   
     printState(control_output_manager.getState(), false);
     printSbusState(sbus_receiver);
+    printFaultState(fault_manager);
     // control_interlock.printBuffers();
     printDelay.start(PRINT_DELAY_MS);
   }

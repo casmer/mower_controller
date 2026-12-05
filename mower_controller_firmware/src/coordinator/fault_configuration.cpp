@@ -5,6 +5,8 @@
 
 namespace cotsbotics::coordinator
 {
+    constexpr FaultConfiguration::FaultConfigArray FaultConfiguration::FAULT_CONFIGS;
+
     const FaultConfig& FaultConfiguration::get_fault_config(FaultCode fault_code)
     {
         uint8_t index = fault_code_to_index(fault_code);

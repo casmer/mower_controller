@@ -13,11 +13,13 @@ namespace cotsbotics
             radio_control::RadioController &radio_controller,
             mower_controller::MowerManualControlInputManager &manual_control_input_manager,
             mower_controller::MowerControlOutputManager &control_output_manager,
-            ControlInterlock &remote_control_interlock) : _adc_manager(adc_manager),
-                                                          _radio_controller(radio_controller),
-                                                          _manual_control_input_manager(manual_control_input_manager),
-                                                          _control_output_manager(control_output_manager),
-                                                          _remote_control_interlock(remote_control_interlock) {
+            ControlInterlock &remote_control_interlock,
+            FaultManager &fault_manager) : _adc_manager(adc_manager),
+                                           _radio_controller(radio_controller),
+                                           _manual_control_input_manager(manual_control_input_manager),
+                                           _control_output_manager(control_output_manager),
+                                           _remote_control_interlock(remote_control_interlock),
+                                           _fault_manager(fault_manager) {
                                                           };
 
         mower_controller::MowerSwitch ControlCoordinator::fromRadioSwitch(cotsbotics::radio_control::RadioSwitch radio_switch)
@@ -105,8 +107,10 @@ namespace cotsbotics
             {
             case InterlockState::Disengaged:
                 _current_control_mode = ControlMode::Manual;
+                _fault_manager.clear_fault(FaultCode::INTERLOC_MISMATCH_ERROR);
                 break;  
             case InterlockState::Engaged:
+                _fault_manager.clear_fault(FaultCode::INTERLOC_MISMATCH_ERROR);
                 // let radio control decide
                 if (_radio_controller.getState().failsafe)
                 {
@@ -120,10 +124,11 @@ namespace cotsbotics
                 break;
             case InterlockState::Fault:
                 _current_control_mode = ControlMode::Manual;    
-                //TODO: Need to add fault reporting here somehow.
+                _fault_manager.report_fault(FaultCode::INTERLOC_MISMATCH_ERROR);
                 break;
             case InterlockState::Unknown:
-                _current_control_mode = ControlMode::Manual;    
+                _current_control_mode = ControlMode::Manual;
+                _fault_manager.clear_fault(FaultCode::INTERLOC_MISMATCH_ERROR);
                 break;
             }
 

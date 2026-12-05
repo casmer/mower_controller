@@ -8,6 +8,7 @@ namespace cotsbotics
     namespace mower_controller
     {
 
+        // NOLINTBEGIN(bugprone-easily-swappable-parameters) -- Named thresholds are supplied in table order.
         MowerManualControlInputManager::MowerManualControlInputManager(
             IDigitalInputPort &left_motor_zero_switch,
             IAnalogInputPort &left_motor_throttle,
@@ -29,6 +30,7 @@ namespace cotsbotics
                                                  m_low_speed_cut(low_speed_cut),
                                                  m_blades_enabled(blades_enabled) {
                                                  };
+        // NOLINTEND(bugprone-easily-swappable-parameters)
 
         void MowerManualControlInputManager::setup()
         {

@@ -10,6 +10,7 @@
 #include "coordinator/control_mode.hpp"
 #include "physical_io/adc_manager.hpp"
 #include "coordinator/control_interlock.hpp"
+#include "coordinator/fault_manager.hpp"
 
 namespace cotsbotics::coordinator
 {
@@ -21,7 +22,8 @@ namespace cotsbotics::coordinator
             radio_control::RadioController &radio_controller,
             mower_controller::MowerManualControlInputManager &manual_control_input_manager,
             mower_controller::MowerControlOutputManager &control_output_manager,
-            ControlInterlock& remote_control_interlock);
+            ControlInterlock& remote_control_interlock,
+            FaultManager& fault_manager);
 
         /// @brief Run periodic tasks for the control coordinator
         void tick();
@@ -51,6 +53,7 @@ namespace cotsbotics::coordinator
         mower_controller::MowerManualControlInputManager &_manual_control_input_manager;
         mower_controller::MowerControlOutputManager &_control_output_manager;
         ControlInterlock& _remote_control_interlock;
+        FaultManager& _fault_manager;
 
         ControlMode _current_control_mode{ControlMode::Manual};
     };

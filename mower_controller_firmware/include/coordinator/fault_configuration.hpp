@@ -2,7 +2,10 @@
 // Author: Casey Gregoire <caseyg@lalosoft.com>
 
 #pragma once
+
+#if defined(ARDUINO) && !defined(ETL_NO_STL)
 #define ETL_NO_STL
+#endif
 
 #include "coordinator/fault_manager.hpp"
 #include <stdint.h>

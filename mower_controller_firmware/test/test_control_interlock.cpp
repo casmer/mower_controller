@@ -62,8 +62,8 @@ TEST(control_interlock, initialize_disengaged)
         EXPECT_CALL(interlock_a, tick()).Times(1);
         EXPECT_CALL(interlock_b, tick()).Times(1);
 
-        EXPECT_CALL(interlock_a, read()).Times(1).WillOnce(testing::Return(expected_interlock_a));
-        EXPECT_CALL(interlock_b, read()).Times(1).WillOnce(testing::Return(expected_interlock_b));
+        EXPECT_CALL(interlock_a, read_raw()).Times(1).WillOnce(testing::Return(expected_interlock_a));
+        EXPECT_CALL(interlock_b, read_raw()).Times(1).WillOnce(testing::Return(expected_interlock_b));
         
 
         control_interlock.tick();
@@ -118,8 +118,8 @@ TEST(control_interlock, initialize_engaged)
         EXPECT_CALL(interlock_a, tick()).Times(1);
         EXPECT_CALL(interlock_b, tick()).Times(1);
 
-        EXPECT_CALL(interlock_a, read()).Times(1).WillOnce(testing::Return(expected_interlock_a));
-        EXPECT_CALL(interlock_b, read()).Times(1).WillOnce(testing::Return(expected_interlock_b));
+        EXPECT_CALL(interlock_a, read_raw()).Times(1).WillOnce(testing::Return(expected_interlock_a));
+        EXPECT_CALL(interlock_b, read_raw()).Times(1).WillOnce(testing::Return(expected_interlock_b));
         
 
         control_interlock.tick();
@@ -171,8 +171,8 @@ TEST(control_interlock, initialize_fault_shorted)
         EXPECT_CALL(interlock_a, tick()).Times(1);
         EXPECT_CALL(interlock_b, tick()).Times(1);
 
-        EXPECT_CALL(interlock_a, read()).Times(1).WillOnce(testing::Return(expected_interlock_a));
-        EXPECT_CALL(interlock_b, read()).Times(1).WillOnce(testing::Return(expected_interlock_b));
+        EXPECT_CALL(interlock_a, read_raw()).Times(1).WillOnce(testing::Return(expected_interlock_a));
+        EXPECT_CALL(interlock_b, read_raw()).Times(1).WillOnce(testing::Return(expected_interlock_b));
         
 
         control_interlock.tick();
@@ -225,8 +225,8 @@ TEST(control_interlock, initialize_fault_broken)
         EXPECT_CALL(interlock_a, tick()).Times(1);
         EXPECT_CALL(interlock_b, tick()).Times(1);
 
-        EXPECT_CALL(interlock_a, read()).Times(1).WillOnce(testing::Return(expected_interlock_a));
-        EXPECT_CALL(interlock_b, read()).Times(1).WillOnce(testing::Return(expected_interlock_b));
+        EXPECT_CALL(interlock_a, read_raw()).Times(1).WillOnce(testing::Return(expected_interlock_a));
+        EXPECT_CALL(interlock_b, read_raw()).Times(1).WillOnce(testing::Return(expected_interlock_b));
         
 
         control_interlock.tick();
