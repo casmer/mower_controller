@@ -8,6 +8,7 @@ namespace cotsbotics
     namespace mower_controller
     {
 
+        // NOLINTNEXTLINE(bugprone-easily-swappable-parameters) -- Named thresholds are supplied in table order.
         MowerControlOutputManager::MowerControlOutputManager(
             IDigitalOutputPort &left_motor_zero_switch,
             IAnalogOutputPort &left_motor_throttle,

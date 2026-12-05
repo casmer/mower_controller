@@ -168,6 +168,7 @@ void printSbusState(cotsbotics::SbusReceiver &data)
 void printState(ControlMode mode, InterlockState interlock_state)
 {
     Serial.print("mode:");
+    // NOLINTBEGIN(bugprone-branch-clone) -- Branches print distinct labels.
     switch (mode)
     {
     case ControlMode::Manual:
@@ -183,7 +184,9 @@ void printState(ControlMode mode, InterlockState interlock_state)
         Serial.print("Unknown");
         break;
     }
+    // NOLINTEND(bugprone-branch-clone)
     Serial.print("\t");
+    // NOLINTBEGIN(bugprone-branch-clone) -- Branches print distinct labels.
     switch (interlock_state)
     {
     case InterlockState::Disengaged :
@@ -199,11 +202,14 @@ void printState(ControlMode mode, InterlockState interlock_state)
       Serial.print("Unknown");
       break;
     }
+    // NOLINTEND(bugprone-branch-clone)
     Serial.println(":mode");
 }
 
 void printState(MowerControlState const &state, bool is_input)
 {
+    // Branches produce distinct input/output labels.
+    // NOLINTNEXTLINE(bugprone-branch-clone)
     if (is_input)
     {
       Serial.print("input:");
@@ -235,6 +241,8 @@ void printState(MowerControlState const &state, bool is_input)
     Serial.print(static_cast<int>(state.low_speed_cut));
     Serial.print("\t");
     Serial.print(static_cast<int>(state.blades_enabled));
+    // Branches produce distinct input/output terminators.
+    // NOLINTNEXTLINE(bugprone-branch-clone)
     if (is_input)
     {
           Serial.println(":input");
@@ -247,11 +255,12 @@ void printState(MowerControlState const &state, bool is_input)
 }
 
 
-void loop () {
+void loop () 
+{
 
 
   
-control_coordinator.tick();
+  control_coordinator.tick();
 
   if (printDelay.justFinished())
   {
@@ -263,34 +272,6 @@ control_coordinator.tick();
     // control_interlock.printBuffers();
     printDelay.start(PRINT_DELAY_MS);
   }
-
-  // static int throttle_position = 4095;
-  // if (changeValueDelayTimer.justFinished())
-  // {
-  //   // Toggle some outputs for testing
-  //   static bool toggle = false;
-  //   toggle = !toggle;
-  //   control_output_manager.getState().blades_enabled =fromBool(toggle);
-  //   control_output_manager.getState().low_speed_cut = fromBool(toggle);
-  //   control_output_manager.getState().left_motor.throttle_position = throttle_position;;
-  //   control_output_manager.getState().right_motor.throttle_position = 4095 - throttle_position;
-
-  //   if (throttle_position >= 4095)
-  //   {
-  //     throttle_position = 0;
-  //   }
-  //   else
-  //   {
-  //     throttle_position+= (4096/4);
-  //   }
-  //   changeValueDelayTimer.start(2000);
-  //   Serial.print("Throttle: ");
-  //   Serial.print(throttle_position);
-  //   Serial.print(" toggle: ");
-  //   Serial.println(toggle);
-
-  // }
-  
 
   // NOTE: This rate is important for the RC controller to work.
   delayMicroseconds(20);

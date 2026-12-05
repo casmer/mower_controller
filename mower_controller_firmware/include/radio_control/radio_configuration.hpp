@@ -4,28 +4,33 @@
 #pragma once
 
 #include <stdint.h>
-#define CH(x) (x-1)
+
 namespace cotsbotics::radio_control
 {
+    constexpr int8_t channel_index(int8_t channel_number)
+    {
+        return static_cast<int8_t>(channel_number - 1);
+    }
+
     class RadioConfiguration
     {
     public:
         class Channels
         {
         public:
-            static int8_t constexpr RIGHT_STICK_X = CH(1);
-            static int8_t constexpr RIGHT_STICK_Y = CH(2);
-            static int8_t constexpr LEFT_STICK_X = CH(4);
-            static int8_t constexpr LEFT_STICK_Y = CH(3);
+            static int8_t constexpr RIGHT_STICK_X = channel_index(1);
+            static int8_t constexpr RIGHT_STICK_Y = channel_index(2);
+            static int8_t constexpr LEFT_STICK_X = channel_index(4);
+            static int8_t constexpr LEFT_STICK_Y = channel_index(3);
 
-            static int8_t constexpr ZERO_SWITCH = CH(5);
-            static int8_t constexpr BLADE_ENABLE = CH(10);
-            static int8_t constexpr LOW_SPEED_DRIVE = CH(12);
-            static int8_t constexpr LOW_SPEED_CUT = CH(9);
+            static int8_t constexpr ZERO_SWITCH = channel_index(5);
+            static int8_t constexpr BLADE_ENABLE = channel_index(10);
+            static int8_t constexpr LOW_SPEED_DRIVE = channel_index(12);
+            static int8_t constexpr LOW_SPEED_CUT = channel_index(9);
 
-            static int8_t constexpr SEAT_SWITCH = CH(11);
+            static int8_t constexpr SEAT_SWITCH = channel_index(11);
 
-            static int8_t constexpr CONTROL_MODE = CH(6);
+            static int8_t constexpr CONTROL_MODE = channel_index(6);
 
 
             

@@ -24,7 +24,9 @@ namespace cotsbotics
         uint16_t get_channel(int8_t channel)
         {
             if (channel < 0 || channel >= data.NUM_CH)
+            {
                 return 0;
+            }
             return data.ch[channel];
         };
 

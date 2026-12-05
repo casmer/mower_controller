@@ -1,0 +1,12 @@
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  performance-*,
+  readability-braces-around-statements,
+  readability-redundant-control-flow
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(?!.*[/\\]\.pio[/\\]).*$'
+FormatStyle: file
+

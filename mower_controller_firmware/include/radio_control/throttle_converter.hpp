@@ -13,6 +13,7 @@ namespace cotsbotics::radio_control
     {
     public:
 
+        // NOLINTNEXTLINE(bugprone-easily-swappable-parameters) -- Named thresholds are supplied in table order.
         ThrottleConverter(int32_t min_input, int32_t max_input, int32_t deadband,
                          int32_t min_output, int32_t max_output):
             _min_input(min_input),
@@ -44,11 +45,17 @@ namespace cotsbotics::radio_control
             #if UNIT_TEST
             std::cout << "1 Raw input: " << raw_input << " _min_input: " << _min_input << std::endl;
             #endif
-            if (raw_input < _min_input) raw_input = _min_input;
+            if (raw_input < _min_input) 
+            {
+                raw_input = _min_input; 
+            }
             #if UNIT_TEST
             std::cout << "2. Raw input: " << raw_input << " _max_input: " << _max_input << std::endl;
             #endif
-            if (raw_input > _max_input) raw_input = _max_input;
+            if (raw_input > _max_input) 
+            { 
+                raw_input = _max_input; 
+            }
             #if UNIT_TEST
             std::cout << "2. Raw input: " << raw_input << std::endl;
             #endif

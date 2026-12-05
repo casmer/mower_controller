@@ -26,8 +26,6 @@ namespace cotsbotics
             switch (radio_switch)
             {
             case radio_control::RadioSwitch::RS_HIGH:
-                mower_switch = mower_controller::MowerSwitch::OPEN;
-                break;
             case radio_control::RadioSwitch::RS_MIDDLE:
                 mower_switch = mower_controller::MowerSwitch::OPEN;
                 break;

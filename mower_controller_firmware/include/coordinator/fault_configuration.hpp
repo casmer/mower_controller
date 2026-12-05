@@ -13,6 +13,7 @@ namespace cotsbotics::coordinator
     /// @brief Configuration thresholds for fault maturity and recovery
     struct FaultConfig
     {
+        // NOLINTNEXTLINE(bugprone-easily-swappable-parameters) -- Named thresholds are supplied in table order.
         constexpr FaultConfig(uint8_t maturity_count, uint8_t recovery_count)
             : maturity_count(maturity_count),
               recovery_count(recovery_count)

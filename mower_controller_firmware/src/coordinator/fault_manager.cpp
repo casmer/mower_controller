@@ -55,9 +55,13 @@ namespace cotsbotics::coordinator
         else
         {
             if (fault.recovery_count > 0)
+            {
                 fault.recovery_count--;
+            }
             else
+            {
                 fault.is_active = false;
+            }
         }
 
         fault.is_active = true;
