@@ -14,6 +14,7 @@ namespace cotsbotics::coordinator
         INTERLOC_MISMATCH_ERROR,
         SBUS_RECEIVER_ERROR,
         RADIO_LOSS_OF_SIGNAL,
+        ROBOTIC_CONTROL_NOT_IMPLEMENTED,
         MAX_FAULT_CODE
     };
 

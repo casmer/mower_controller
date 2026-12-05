@@ -11,6 +11,10 @@
 #include "physical_io/adc_manager.hpp"
 #include "coordinator/control_interlock.hpp"
 #include "coordinator/fault_manager.hpp"
+#include "coordinator/i_control_state.hpp"
+#include "coordinator/manual_control_state.hpp"
+#include "coordinator/remote_control_state.hpp"
+#include "coordinator/robotic_control_state.hpp"
 
 namespace cotsbotics::coordinator
 {
@@ -31,23 +35,24 @@ namespace cotsbotics::coordinator
         /// @brief Determine if the remote control interlock is engaged (allowing radio or robotic takeover)
         void determineControlInterlock();
 
-        /// @brief if the mower is in remote or robotic control mode, check for manual control kickout conditions.
-        /// e.g. seat switch pressed, brake engaged, etc.
-        void manualControlKickOutProcessing();
-
-        inline bool isInARoboticOrRemoteControlMode() const
+        bool isInARoboticOrRemoteControlMode() const
         {
-            return _current_control_mode != ControlMode::Manual;
+            return _current_state->mode() != ControlMode::Manual;
         }
 
-        const ControlMode currentControlMode() const
+        ControlMode currentControlMode() const
         {
-            return _current_control_mode;
+            return _current_state->mode();
         }
+
+        /// @brief Check whether the active state permits command pass-through.
+        bool commands_enabled();
 
         static inline mower_controller::MowerSwitch fromRadioSwitch(cotsbotics::radio_control::RadioSwitch radio_switch);
 
     private:
+        void set_state(ControlMode mode);
+
         AdcManager& _adc_manager;
         radio_control::RadioController &_radio_controller;
         mower_controller::MowerManualControlInputManager &_manual_control_input_manager;
@@ -55,7 +60,11 @@ namespace cotsbotics::coordinator
         ControlInterlock& _remote_control_interlock;
         FaultManager& _fault_manager;
 
-        ControlMode _current_control_mode{ControlMode::Manual};
+        ManualControlState _manual_control_state;
+        RemoteControlState _remote_control_state;
+        RoboticControlState _robotic_control_state;
+        IControlState* _current_state{&_manual_control_state};
+        bool _state_needs_entry{true};
     };
 
 }; // namespace cotsbotics::coordinator

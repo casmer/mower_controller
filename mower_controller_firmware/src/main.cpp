@@ -169,7 +169,10 @@ void printSbusState(cotsbotics::SbusReceiver &data)
       Serial.println(":sb");
 }
 
-void printState(ControlMode mode, InterlockState interlock_state)
+void printState(
+    ControlMode mode,
+    InterlockState interlock_state,
+    bool commands_enabled)
 {
     Serial.print("mode:");
     // NOLINTBEGIN(bugprone-branch-clone) -- Branches print distinct labels.
@@ -207,6 +210,8 @@ void printState(ControlMode mode, InterlockState interlock_state)
       break;
     }
     // NOLINTEND(bugprone-branch-clone)
+    Serial.print("\t");
+    Serial.print(commands_enabled ? "Enabled" : "Safe");
     Serial.println(":mode");
 }
 
@@ -287,7 +292,10 @@ void loop ()
 
   if (printDelay.justFinished())
   {
-    printState(control_coordinator.currentControlMode(), control_interlock.interlockState());
+    printState(
+        control_coordinator.currentControlMode(),
+        control_interlock.interlockState(),
+        control_coordinator.commands_enabled());
     printState(manual_control_input_manager.getState(), true);
   
     printState(control_output_manager.getState(), false);

@@ -50,7 +50,8 @@ namespace cotsbotics::coordinator
             FaultConfig(0, 0), // NO_FAULT (0)
             FaultConfig(10, 100), // INTERLOC_MISMATCH_ERROR (1)
             FaultConfig(5, 1), // SBUS_RECEIVER_ERROR (2)
-            FaultConfig(6, 20), // RADIO_LOSS_OF_SIGNAL (3) 
+            FaultConfig(6, 20), // RADIO_LOSS_OF_SIGNAL (3)
+            FaultConfig(1, 100), // ROBOTIC_CONTROL_NOT_IMPLEMENTED (4)
         }};
 
         /// @brief Convert FaultCode to array index

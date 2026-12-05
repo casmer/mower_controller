@@ -22,6 +22,7 @@ FAULT_NAMES = {
     1: "Interlock mismatch",
     2: "SBUS receiver error",
     3: "Radio loss of signal",
+    4: "Robotic control unavailable",
 }
 
 def parse_fault_line(line):
@@ -384,6 +385,18 @@ class GUI:
         self.interlock_text.set("Unknown")
         self.interlock_value_label = tk.Label(self.topFrame, textvariable=self.interlock_text)
         self.interlock_value_label.grid(column=4, row=current_row, columnspan=2, sticky=(N,E,W,S))
+
+        self.commands_label = tk.Label(self.topFrame, text="Commands:")
+        self.commands_label.grid(column=6, row=current_row, columnspan=1, sticky=(N,E,W,S))
+        self.commands_text = tk.StringVar()
+        self.commands_text.set("Safe")
+        self.commands_value_label = tk.Label(
+            self.topFrame,
+            textvariable=self.commands_text,
+        )
+        self.commands_value_label.grid(
+            column=7, row=current_row, columnspan=1, sticky=(N,E,W,S)
+        )
         
         current_row += 1
 
@@ -619,6 +632,12 @@ class GUI:
         mode_input_values = line[5:-6].strip().split(b'\t')
         self.mode_text.set(mode_input_values[0].decode("ascii", errors='ignore'))
         self.interlock_text.set(mode_input_values[1].decode("ascii", errors='ignore'))
+        try:
+            self.commands_text.set(
+                mode_input_values[2].decode("ascii", errors='ignore')
+            )
+        except IndexError:
+            self.commands_text.set("Unknown")
 
     def process_incoming_fault_line(self, line):
         try:

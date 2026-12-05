@@ -64,4 +64,23 @@ namespace cotsbotics::mower_controller
         }
     };
 
+    /// @brief Create a command state that cannot request drive or blade motion.
+    inline MowerControlState make_safe_state()
+    {
+        MowerControlState state;
+        state.left_motor.throttle_position = 4095 / 2;
+        state.right_motor.throttle_position = 4095 / 2;
+        state.left_motor.zero_switch = MowerSwitch::CLOSED;
+        state.right_motor.zero_switch = MowerSwitch::CLOSED;
+        state.left_motor.zero_switch_position = -1;
+        state.right_motor.zero_switch_position = -1;
+        state.seat_switch_drive = MowerSwitch::OPEN;
+        state.seat_switch_blade = MowerSwitch::OPEN;
+        state.low_speed_drive = MowerSwitch::OPEN;
+        state.low_speed_cut = MowerSwitch::OPEN;
+        state.blades_enabled = MowerSwitch::OPEN;
+        state.brake_engaged = MowerSwitch::OPEN;
+        return state;
+    }
+
 }; // cotsbotics::mower_controller
