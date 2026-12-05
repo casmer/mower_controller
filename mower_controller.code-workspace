@@ -8,6 +8,10 @@
 		},
 		{
 			"path": "."
+		},
+		{
+			"name": "test_harness_firmware",
+			"path": "test_harness_firmware"
 		}
 	],
 	"settings": {
